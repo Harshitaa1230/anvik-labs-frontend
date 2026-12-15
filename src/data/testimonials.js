@@ -1,0 +1,60 @@
+// Placeholder data only. Replace these entries with real quotes before launch.
+// Keep `featured: true` only for testimonials that have a photo or video thumbnail.
+export const testimonials = [
+  {
+    id: 1,
+    quote: 'Placeholder quote. Replace before launch.',
+    name: 'Client Name',
+    role: 'Role',
+    company: 'Company',
+    featured: false,
+  },
+  {
+    id: 2,
+    quote: 'Placeholder quote. Replace before launch.',
+    name: 'Client Name',
+    role: 'Role',
+    company: 'Company',
+    featured: true,
+  },
+  {
+    id: 3,
+    quote: 'Placeholder quote. Replace before launch.',
+    name: 'Client Name',
+    role: 'Role',
+    company: 'Company',
+    featured: true,
+  },
+  {
+    id: 4,
+    quote: 'Placeholder quote. Replace before launch.',
+    name: 'Client Name',
+    role: 'Role',
+    company: 'Company',
+    featured: false,
+  },
+  {
+    id: 5,
+    quote: 'Placeholder quote. Replace before launch.',
+    name: 'Client Name',
+    role: 'Role',
+    company: 'Company',
+    featured: false,
+  },
+  {
+    id: 6,
+    quote: 'Placeholder quote. Replace before launch.',
+    name: 'Client Name',
+    role: 'Role',
+    company: 'Company',
+    featured: false,
+  },
+  {
+    id: 7,
+    quote: 'Placeholder quote. Replace before launch.',
+    name: 'Client Name',
+    role: 'Role',
+    company: 'Company',
+    featured: false,
+  },
+]

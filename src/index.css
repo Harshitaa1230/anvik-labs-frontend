@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+   Design tokens
+   Colors: color.md
+   Typography: Text — Design System.png (Figma text styles)
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Colors */
+  --color-accent: #ff4f18;
+  --color-background: #fdfdfd;
+  --color-surface: #f2f4f7;
+  --color-text-primary: #141517;
+  --color-text-secondary: #5a5a5a;
+
+  /* Derived from the palette above — no new colors introduced */
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) 16%, var(--color-background));
+  --color-hairline: color-mix(in srgb, var(--color-text-secondary) 20%, transparent);
+  --color-line: color-mix(in srgb, var(--color-text-secondary) 30%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--color-text-secondary) 45%, transparent);
+  --color-accent-deep: color-mix(in srgb, var(--color-accent) 82%, var(--color-text-primary));
+  --color-accent-fade: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --color-on-dark-soft: color-mix(in srgb, var(--color-background) 75%, transparent);
+  --color-on-dark-line: color-mix(in srgb, var(--color-background) 22%, transparent);
+  --shadow-soft: 0 10px 30px color-mix(in srgb, var(--color-text-primary) 12%, transparent), 0 2px 8px color-mix(in srgb, var(--color-text-primary) 6%, transparent);
+  --shadow-lift: 0 18px 40px color-mix(in srgb, var(--color-text-primary) 16%, transparent), 0 4px 12px color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  --shadow-card: 0 10px 30px color-mix(in srgb, var(--color-text-primary) 10%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-background) 90%, transparent);
+  --shadow-card-hover: 0 18px 40px color-mix(in srgb, var(--color-text-primary) 16%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-background) 90%, transparent);
+
+  /* Font families */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Satoshi', sans-serif;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font size scale */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
+  --font-size-4xl: 32px;
+  --font-size-5xl: 40px;
+  --font-size-6xl: 48px;
+  --font-size-7xl: 56px;
+  --font-size-8xl: 64px;
+
+  /* Responsive heading sizes — mobile defaults */
+  --heading-display-1: 40px;
+  --heading-display-2: 36px;
+  --heading-display-3: 32px;
+  --heading-h1: 32px;
+  --heading-h2: 26px;
+  --heading-h3: 22px;
+  --heading-h4: 20px;
+  --heading-h5: 18px;
+  --heading-h6: 16px;
+}
+
+/* Responsive heading sizes — tablet */
+@media (min-width: 768px) {
+  :root {
+    --heading-display-1: 52px;
+    --heading-display-2: 44px;
+    --heading-display-3: 40px;
+    --heading-h1: 36px;
+    --heading-h2: 28px;
+    --heading-h3: 24px;
+    --heading-h4: 22px;
+    --heading-h5: 18px;
+    --heading-h6: 16px;
+  }
+}
+
+/* Responsive heading sizes — desktop (matches the base Figma text styles) */
+@media (min-width: 1024px) {
+  :root {
+    --heading-display-1: 64px;
+    --heading-display-2: 56px;
+    --heading-display-3: 48px;
+    --heading-h1: 40px;
+    --heading-h2: 32px;
+    --heading-h3: 28px;
+    --heading-h4: 24px;
+    --heading-h5: 20px;
+    --heading-h6: 18px;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    font-size: var(--font-size-md);
+    line-height: 24px;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    font-family: var(--font-heading);
+    color: var(--color-text-primary);
+  }
+}
+
+@layer utilities {
+  /* Visible round-dot edges, drawn from the palette instead of a 1px CSS
+     dotted border (which anti-aliases into a near-solid line). */
+  .dotted-edges {
+    position: relative;
+  }
+
+  .dotted-edges::before,
+  .dotted-edges::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-image: radial-gradient(circle at center, var(--color-line-strong) 1px, transparent 1.5px);
+    background-size: 2px 8px;
+    background-repeat: repeat-y;
+    pointer-events: none;
+  }
+
+  .dotted-edges::before {
+    left: 0;
+  }
+
+  .dotted-edges::after {
+    right: 0;
+  }
+
+  .dotted-divider {
+    height: 2px;
+    background-image: radial-gradient(circle at center, var(--color-line-strong) 1px, transparent 1.5px);
+    background-size: 8px 2px;
+    background-repeat: repeat-x;
+  }
+
+  .dotted-texture {
+    background-image: radial-gradient(circle, var(--color-hairline) 1px, transparent 1.2px);
+    background-size: 6px 6px;
+  }
+
+  .service-visual {
+    background-image:
+      radial-gradient(circle at top right, var(--color-accent-fade), transparent 65%),
+      radial-gradient(circle, var(--color-hairline) 1px, transparent 1.2px);
+    background-size: 100% 100%, 6px 6px;
+    background-repeat: no-repeat, repeat;
+  }
+
+  .product-fade {
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-background) 0%,
+      var(--color-text-primary) 12%,
+      var(--color-text-primary) 100%
+    );
+  }
+
+  .wordmark-fade {
+    -webkit-mask-image: linear-gradient(to bottom, var(--color-text-primary) 0%, transparent 92%);
+    mask-image: linear-gradient(to bottom, var(--color-text-primary) 0%, transparent 92%);
+  }
+
+  .faq-row + .faq-row {
+    position: relative;
+  }
+
+  .faq-row + .faq-row::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    background-image: radial-gradient(circle at center, var(--color-line-strong) 1px, transparent 1.5px);
+    background-size: 8px 2px;
+    background-repeat: repeat-x;
+    pointer-events: none;
+  }
+
+  .small-point {
+    border-top: 1px dotted var(--color-line-strong);
+    padding-top: 1.25rem;
+  }
+
+  .small-point:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  @media (min-width: 640px) {
+    .small-point:nth-child(n + 3) {
+      border-top: 1px dotted var(--color-line-strong);
+      padding-top: 1.25rem;
+    }
+
+    .small-point:nth-child(-n + 2) {
+      border-top: 0;
+      padding-top: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .small-point:nth-child(n + 4) {
+      border-top: 1px dotted var(--color-line-strong);
+      padding-top: 1.25rem;
+    }
+
+    .small-point:nth-child(-n + 3) {
+      border-top: 0;
+      padding-top: 0;
+    }
+  }
+}
