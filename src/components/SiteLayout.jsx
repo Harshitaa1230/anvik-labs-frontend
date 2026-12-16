@@ -11,13 +11,13 @@ export function SiteLayout({ header, footer, children }) {
 
   return (
     <div id="top" className="min-h-screen bg-background">
-      <div className="dotted-edges mx-auto flex min-h-screen w-full max-w-[1240px] flex-col px-5 sm:px-8 lg:px-12">
+      <div className="dotted-edges site-frame flex min-h-screen flex-col">
         {header}
         <main className="flex-1">
           {sections.map((section, index) => (
             <Fragment key={index}>
               {index > 0 && (
-                <div className="dotted-divider -mx-5 sm:-mx-8 lg:-mx-12" aria-hidden="true" />
+                <div className="dotted-divider -mx-[16px] sm:-mx-[24px] lg:-mx-[48px]" aria-hidden="true" />
               )}
               {section}
             </Fragment>
@@ -26,11 +26,11 @@ export function SiteLayout({ header, footer, children }) {
 
         {footer ? (
           <>
-            <div className="dotted-divider -mx-5 sm:-mx-8 lg:-mx-12" aria-hidden="true" />
+            <div className="dotted-divider -mx-[16px] sm:-mx-[24px] lg:-mx-[48px]" aria-hidden="true" />
             {footer}
           </>
         ) : (
-          <div className="dotted-divider -mx-5 sm:-mx-8 lg:-mx-12" aria-hidden="true" />
+          <div className="dotted-divider -mx-[16px] sm:-mx-[24px] lg:-mx-[48px]" aria-hidden="true" />
         )}
       </div>
     </div>

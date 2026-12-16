@@ -24,6 +24,9 @@
   --color-hairline: color-mix(in srgb, var(--color-text-secondary) 20%, transparent);
   --color-line: color-mix(in srgb, var(--color-text-secondary) 30%, transparent);
   --color-line-strong: color-mix(in srgb, var(--color-text-secondary) 45%, transparent);
+  /* Shared solid line style (vertical guides, nav line, section dividers). */
+  --line-color: var(--color-hairline);
+  --line: 1px solid var(--line-color);
   --color-accent-deep: color-mix(in srgb, var(--color-accent) 82%, var(--color-text-primary));
   --color-accent-fade: color-mix(in srgb, var(--color-accent) 10%, transparent);
   --color-on-dark-soft: color-mix(in srgb, var(--color-background) 75%, transparent);
@@ -43,67 +46,68 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* Font size scale */
-  --font-size-xs: 12px;
-  --font-size-sm: 14px;
-  --font-size-md: 16px;
-  --font-size-lg: 18px;
-  --font-size-xl: 20px;
-  --font-size-2xl: 24px;
-  --font-size-3xl: 28px;
-  --font-size-4xl: 32px;
-  --font-size-5xl: 40px;
-  --font-size-6xl: 48px;
-  --font-size-7xl: 56px;
-  --font-size-8xl: 64px;
+  /* Font size scale (scaled ~0.85 for a tighter overall rhythm) */
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-lg: 15px;
+  --font-size-xl: 17px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 27px;
+  --font-size-5xl: 34px;
+  --font-size-6xl: 41px;
+  --font-size-7xl: 48px;
+  --font-size-8xl: 54px;
 
   /* Responsive heading sizes — mobile defaults */
-  --heading-display-1: 40px;
-  --heading-display-2: 36px;
-  --heading-display-3: 32px;
-  --heading-h1: 32px;
-  --heading-h2: 26px;
-  --heading-h3: 22px;
-  --heading-h4: 20px;
-  --heading-h5: 18px;
-  --heading-h6: 16px;
+  --heading-display-1: 32px;
+  --heading-display-2: 28px;
+  --heading-display-3: 24px;
+  --heading-h1: 24px;
+  --heading-h2: 22px;
+  --heading-h3: 19px;
+  --heading-h4: 17px;
+  --heading-h5: 15px;
+  --heading-h6: 14px;
 }
 
 /* Responsive heading sizes — tablet */
 @media (min-width: 768px) {
   :root {
-    --heading-display-1: 52px;
-    --heading-display-2: 44px;
-    --heading-display-3: 40px;
-    --heading-h1: 36px;
-    --heading-h2: 28px;
-    --heading-h3: 24px;
-    --heading-h4: 22px;
-    --heading-h5: 18px;
-    --heading-h6: 16px;
+    --heading-display-1: 36px;
+    --heading-display-2: 32px;
+    --heading-display-3: 28px;
+    --heading-h1: 26px;
+    --heading-h2: 24px;
+    --heading-h3: 20px;
+    --heading-h4: 18px;
+    --heading-h5: 15px;
+    --heading-h6: 14px;
   }
 }
 
-/* Responsive heading sizes — desktop (matches the base Figma text styles) */
+/* Responsive heading sizes — desktop */
 @media (min-width: 1024px) {
   :root {
-    --heading-display-1: 64px;
-    --heading-display-2: 56px;
-    --heading-display-3: 48px;
-    --heading-h1: 40px;
-    --heading-h2: 32px;
-    --heading-h3: 28px;
-    --heading-h4: 24px;
-    --heading-h5: 20px;
-    --heading-h6: 18px;
+    /* Hero headline reduced to feel smaller (target ~40px desktop). */
+    --heading-display-1: 40px;
+    --heading-display-2: 32px;
+    --heading-display-3: 28px;
+    --heading-h1: 28px;
+    --heading-h2: 26px;
+    --heading-h3: 22px;
+    --heading-h4: 18px;
+    --heading-h5: 16px;
+    --heading-h6: 14px;
   }
 }
 
 @layer base {
   html {
     font-family: var(--font-body);
-    font-size: var(--font-size-md);
-    line-height: 24px;
+    font-size: 14px;
+    line-height: 1.5;
     color: var(--color-text-primary);
     background-color: var(--color-background);
     font-synthesis: none;
@@ -131,8 +135,26 @@
 }
 
 @layer utilities {
-  /* Visible round-dot edges, drawn from the palette instead of a 1px CSS
-     dotted border (which anti-aliases into a near-solid line). */
+  /* Shared page container: dotted guide lines sit at the container edges. */
+  .site-frame {
+    width: min(calc(100% - 32px), 1280px);
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .site-frame {
+      padding-inline: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-frame {
+      padding-inline: 48px;
+    }
+  }
+
+  /* Solid vertical guide lines at the container edges. */
   .dotted-edges {
     position: relative;
   }
@@ -143,10 +165,8 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 2px;
-    background-image: radial-gradient(circle at center, var(--color-line-strong) 1px, transparent 1.5px);
-    background-size: 2px 8px;
-    background-repeat: repeat-y;
+    width: 1px;
+    background: var(--line-color);
     pointer-events: none;
   }
 
@@ -159,10 +179,12 @@
   }
 
   .dotted-divider {
-    height: 2px;
-    background-image: radial-gradient(circle at center, var(--color-line-strong) 1px, transparent 1.5px);
-    background-size: 8px 2px;
-    background-repeat: repeat-x;
+    height: 0;
+    border-top: var(--line);
+  }
+
+  .line-b {
+    border-bottom: var(--line);
   }
 
   .dotted-texture {
@@ -201,15 +223,13 @@
     position: absolute;
     inset-inline: 0;
     top: 0;
-    height: 2px;
-    background-image: radial-gradient(circle at center, var(--color-line-strong) 1px, transparent 1.5px);
-    background-size: 8px 2px;
-    background-repeat: repeat-x;
+    height: 1px;
+    background: var(--line-color);
     pointer-events: none;
   }
 
   .small-point {
-    border-top: 1px dotted var(--color-line-strong);
+    border-top: var(--line);
     padding-top: 1.25rem;
   }
 
@@ -220,7 +240,7 @@
 
   @media (min-width: 640px) {
     .small-point:nth-child(n + 3) {
-      border-top: 1px dotted var(--color-line-strong);
+      border-top: var(--line);
       padding-top: 1.25rem;
     }
 
@@ -232,7 +252,7 @@
 
   @media (min-width: 1024px) {
     .small-point:nth-child(n + 4) {
-      border-top: 1px dotted var(--color-line-strong);
+      border-top: var(--line);
       padding-top: 1.25rem;
     }
 
